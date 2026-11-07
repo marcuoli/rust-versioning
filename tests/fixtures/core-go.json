@@ -1,0 +1,3296 @@
+{
+  "schema": 1,
+  "source_module": "github.com/marcuoli/go-versioning",
+  "source_commit": "4c3c478eb8271ef67c594655c3207334c85efde9",
+  "toolchain": "go1.27.3",
+  "platform": "windows/amd64",
+  "vectors": [
+    {
+      "operation": "parse-core",
+      "name": "",
+      "input": {
+        "value": ""
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-core",
+      "name": "0.0.0",
+      "input": {
+        "value": "0.0.0"
+      },
+      "accepted": true,
+      "output": "0.0.0"
+    },
+    {
+      "operation": "parse-core",
+      "name": "1.2.3",
+      "input": {
+        "value": "1.2.3"
+      },
+      "accepted": true,
+      "output": "1.2.3"
+    },
+    {
+      "operation": "parse-core",
+      "name": "18446744073709551615.0.0",
+      "input": {
+        "value": "18446744073709551615.0.0"
+      },
+      "accepted": true,
+      "output": "18446744073709551615.0.0"
+    },
+    {
+      "operation": "parse-core",
+      "name": "0.18446744073709551615.0",
+      "input": {
+        "value": "0.18446744073709551615.0"
+      },
+      "accepted": true,
+      "output": "0.18446744073709551615.0"
+    },
+    {
+      "operation": "parse-core",
+      "name": "0.0.18446744073709551615",
+      "input": {
+        "value": "0.0.18446744073709551615"
+      },
+      "accepted": true,
+      "output": "0.0.18446744073709551615"
+    },
+    {
+      "operation": "parse-core",
+      "name": "01.2.3",
+      "input": {
+        "value": "01.2.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-core",
+      "name": "+1.2.3",
+      "input": {
+        "value": "+1.2.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-core",
+      "name": "-1.2.3",
+      "input": {
+        "value": "-1.2.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-core",
+      "name": "1.2",
+      "input": {
+        "value": "1.2"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-core",
+      "name": "1.2.3.4",
+      "input": {
+        "value": "1.2.3.4"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-core",
+      "name": "1.2.18446744073709551616",
+      "input": {
+        "value": "1.2.18446744073709551616"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-core",
+      "name": "18446744073709551616.0.0",
+      "input": {
+        "value": "18446744073709551616.0.0"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-core",
+      "name": " 1.2.3",
+      "input": {
+        "value": " 1.2.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-core",
+      "name": "1.2.3\n",
+      "input": {
+        "value": "1.2.3\n"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-core",
+      "name": "1.２.3",
+      "input": {
+        "value": "1.２.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "0.0.0:",
+      "input": {
+        "bump": "",
+        "core": "0.0.0"
+      },
+      "accepted": true,
+      "output": "0.0.0"
+    },
+    {
+      "operation": "bump",
+      "name": "0.0.0:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "0.0.0"
+      },
+      "accepted": true,
+      "output": "0.0.0"
+    },
+    {
+      "operation": "bump",
+      "name": "0.0.0:major",
+      "input": {
+        "bump": "major",
+        "core": "0.0.0"
+      },
+      "accepted": true,
+      "output": "1.0.0"
+    },
+    {
+      "operation": "bump",
+      "name": "0.0.0:minor",
+      "input": {
+        "bump": "minor",
+        "core": "0.0.0"
+      },
+      "accepted": true,
+      "output": "0.1.0"
+    },
+    {
+      "operation": "bump",
+      "name": "0.0.0:patch",
+      "input": {
+        "bump": "patch",
+        "core": "0.0.0"
+      },
+      "accepted": true,
+      "output": "0.0.1"
+    },
+    {
+      "operation": "bump",
+      "name": "0.0.0:invalid",
+      "input": {
+        "bump": "invalid",
+        "core": "0.0.0"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "0.0.0:PATCH",
+      "input": {
+        "bump": "PATCH",
+        "core": "0.0.0"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.3:",
+      "input": {
+        "bump": "",
+        "core": "1.2.3"
+      },
+      "accepted": true,
+      "output": "1.2.3"
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.3:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3"
+      },
+      "accepted": true,
+      "output": "1.2.3"
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.3:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3"
+      },
+      "accepted": true,
+      "output": "2.0.0"
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.3:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3"
+      },
+      "accepted": true,
+      "output": "1.3.0"
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.3:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3"
+      },
+      "accepted": true,
+      "output": "1.2.4"
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.3:invalid",
+      "input": {
+        "bump": "invalid",
+        "core": "1.2.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.3:PATCH",
+      "input": {
+        "bump": "PATCH",
+        "core": "1.2.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "18446744073709551615.2.3:",
+      "input": {
+        "bump": "",
+        "core": "18446744073709551615.2.3"
+      },
+      "accepted": true,
+      "output": "18446744073709551615.2.3"
+    },
+    {
+      "operation": "bump",
+      "name": "18446744073709551615.2.3:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "18446744073709551615.2.3"
+      },
+      "accepted": true,
+      "output": "18446744073709551615.2.3"
+    },
+    {
+      "operation": "bump",
+      "name": "18446744073709551615.2.3:major",
+      "input": {
+        "bump": "major",
+        "core": "18446744073709551615.2.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "18446744073709551615.2.3:minor",
+      "input": {
+        "bump": "minor",
+        "core": "18446744073709551615.2.3"
+      },
+      "accepted": true,
+      "output": "18446744073709551615.3.0"
+    },
+    {
+      "operation": "bump",
+      "name": "18446744073709551615.2.3:patch",
+      "input": {
+        "bump": "patch",
+        "core": "18446744073709551615.2.3"
+      },
+      "accepted": true,
+      "output": "18446744073709551615.2.4"
+    },
+    {
+      "operation": "bump",
+      "name": "18446744073709551615.2.3:invalid",
+      "input": {
+        "bump": "invalid",
+        "core": "18446744073709551615.2.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "18446744073709551615.2.3:PATCH",
+      "input": {
+        "bump": "PATCH",
+        "core": "18446744073709551615.2.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "1.18446744073709551615.3:",
+      "input": {
+        "bump": "",
+        "core": "1.18446744073709551615.3"
+      },
+      "accepted": true,
+      "output": "1.18446744073709551615.3"
+    },
+    {
+      "operation": "bump",
+      "name": "1.18446744073709551615.3:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.18446744073709551615.3"
+      },
+      "accepted": true,
+      "output": "1.18446744073709551615.3"
+    },
+    {
+      "operation": "bump",
+      "name": "1.18446744073709551615.3:major",
+      "input": {
+        "bump": "major",
+        "core": "1.18446744073709551615.3"
+      },
+      "accepted": true,
+      "output": "2.0.0"
+    },
+    {
+      "operation": "bump",
+      "name": "1.18446744073709551615.3:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.18446744073709551615.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "1.18446744073709551615.3:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.18446744073709551615.3"
+      },
+      "accepted": true,
+      "output": "1.18446744073709551615.4"
+    },
+    {
+      "operation": "bump",
+      "name": "1.18446744073709551615.3:invalid",
+      "input": {
+        "bump": "invalid",
+        "core": "1.18446744073709551615.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "1.18446744073709551615.3:PATCH",
+      "input": {
+        "bump": "PATCH",
+        "core": "1.18446744073709551615.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.18446744073709551615:",
+      "input": {
+        "bump": "",
+        "core": "1.2.18446744073709551615"
+      },
+      "accepted": true,
+      "output": "1.2.18446744073709551615"
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.18446744073709551615:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.18446744073709551615"
+      },
+      "accepted": true,
+      "output": "1.2.18446744073709551615"
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.18446744073709551615:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.18446744073709551615"
+      },
+      "accepted": true,
+      "output": "2.0.0"
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.18446744073709551615:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.18446744073709551615"
+      },
+      "accepted": true,
+      "output": "1.3.0"
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.18446744073709551615:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.18446744073709551615"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.18446744073709551615:invalid",
+      "input": {
+        "bump": "invalid",
+        "core": "1.2.18446744073709551615"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "bump",
+      "name": "1.2.18446744073709551615:PATCH",
+      "input": {
+        "bump": "PATCH",
+        "core": "1.2.18446744073709551615"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "0.0.0+unknown",
+      "input": {
+        "value": "0.0.0+unknown"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "0.0.0+unknown",
+      "input": {
+        "value": "0.0.0+unknown"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+20261107.42",
+      "input": {
+        "value": "1.2.3+20261107.42"
+      },
+      "accepted": true,
+      "output": "1.2.3+20261107.42"
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+20261107.42",
+      "input": {
+        "value": "1.2.3+20261107.42"
+      },
+      "accepted": true,
+      "output": "v1.2.3+20261107.42"
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3-snapshot+20261107.42",
+      "input": {
+        "value": "1.2.3-snapshot+20261107.42"
+      },
+      "accepted": true,
+      "output": "1.2.3-snapshot+20261107.42"
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3-snapshot+20261107.42",
+      "input": {
+        "value": "1.2.3-snapshot+20261107.42"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "0.0.0+00010101.1",
+      "input": {
+        "value": "0.0.0+00010101.1"
+      },
+      "accepted": true,
+      "output": "0.0.0+00010101.1"
+    },
+    {
+      "operation": "version-tag",
+      "name": "0.0.0+00010101.1",
+      "input": {
+        "value": "0.0.0+00010101.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "0.0.0+99991231.1",
+      "input": {
+        "value": "0.0.0+99991231.1"
+      },
+      "accepted": true,
+      "output": "0.0.0+99991231.1"
+    },
+    {
+      "operation": "version-tag",
+      "name": "0.0.0+99991231.1",
+      "input": {
+        "value": "0.0.0+99991231.1"
+      },
+      "accepted": true,
+      "output": "v0.0.0+99991231.1"
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+20240229.18446744073709551615",
+      "input": {
+        "value": "1.2.3+20240229.18446744073709551615"
+      },
+      "accepted": true,
+      "output": "1.2.3+20240229.18446744073709551615"
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+20240229.18446744073709551615",
+      "input": {
+        "value": "1.2.3+20240229.18446744073709551615"
+      },
+      "accepted": true,
+      "output": "v1.2.3+20240229.18446744073709551615"
+    },
+    {
+      "operation": "parse-version",
+      "name": "18446744073709551615.0.0+20261107.1",
+      "input": {
+        "value": "18446744073709551615.0.0+20261107.1"
+      },
+      "accepted": true,
+      "output": "18446744073709551615.0.0+20261107.1"
+    },
+    {
+      "operation": "version-tag",
+      "name": "18446744073709551615.0.0+20261107.1",
+      "input": {
+        "value": "18446744073709551615.0.0+20261107.1"
+      },
+      "accepted": true,
+      "output": "v18446744073709551615.0.0+20261107.1"
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+20260229.1",
+      "input": {
+        "value": "1.2.3+20260229.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+20260229.1",
+      "input": {
+        "value": "1.2.3+20260229.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+20260230.1",
+      "input": {
+        "value": "1.2.3+20260230.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+20260230.1",
+      "input": {
+        "value": "1.2.3+20260230.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+00000101.1",
+      "input": {
+        "value": "1.2.3+00000101.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+00000101.1",
+      "input": {
+        "value": "1.2.3+00000101.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+20261107.0",
+      "input": {
+        "value": "1.2.3+20261107.0"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+20261107.0",
+      "input": {
+        "value": "1.2.3+20261107.0"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+20261107.01",
+      "input": {
+        "value": "1.2.3+20261107.01"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+20261107.01",
+      "input": {
+        "value": "1.2.3+20261107.01"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+20261107.+1",
+      "input": {
+        "value": "1.2.3+20261107.+1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+20261107.+1",
+      "input": {
+        "value": "1.2.3+20261107.+1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+20261107.18446744073709551616",
+      "input": {
+        "value": "1.2.3+20261107.18446744073709551616"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+20261107.18446744073709551616",
+      "input": {
+        "value": "1.2.3+20261107.18446744073709551616"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+20261107.1.extra",
+      "input": {
+        "value": "1.2.3+20261107.1.extra"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+20261107.1.extra",
+      "input": {
+        "value": "1.2.3+20261107.1.extra"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+2026117.1",
+      "input": {
+        "value": "1.2.3+2026117.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+2026117.1",
+      "input": {
+        "value": "1.2.3+2026117.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "v1.2.3+20261107.1",
+      "input": {
+        "value": "v1.2.3+20261107.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "v1.2.3+20261107.1",
+      "input": {
+        "value": "v1.2.3+20261107.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3+20261107.1\n",
+      "input": {
+        "value": "1.2.3+20261107.1\n"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3+20261107.1\n",
+      "input": {
+        "value": "1.2.3+20261107.1\n"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-version",
+      "name": "1.2.3-SNAPSHOT+20261107.1",
+      "input": {
+        "value": "1.2.3-SNAPSHOT+20261107.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "version-tag",
+      "name": "1.2.3-SNAPSHOT+20261107.1",
+      "input": {
+        "value": "1.2.3-SNAPSHOT+20261107.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-tag",
+      "name": "v1.2.3+20261107.42",
+      "input": {
+        "value": "v1.2.3+20261107.42"
+      },
+      "accepted": true,
+      "output": {
+        "legacy": false,
+        "version": "1.2.3+20261107.42"
+      }
+    },
+    {
+      "operation": "parse-tag",
+      "name": "build/1.2.3+20261107.42",
+      "input": {
+        "value": "build/1.2.3+20261107.42"
+      },
+      "accepted": true,
+      "output": {
+        "legacy": true,
+        "version": "1.2.3+20261107.42"
+      }
+    },
+    {
+      "operation": "parse-tag",
+      "name": "v0.0.0+00010101.1",
+      "input": {
+        "value": "v0.0.0+00010101.1"
+      },
+      "accepted": true,
+      "output": {
+        "legacy": false,
+        "version": "0.0.0+00010101.1"
+      }
+    },
+    {
+      "operation": "parse-tag",
+      "name": "build/0.0.0+00010101.1",
+      "input": {
+        "value": "build/0.0.0+00010101.1"
+      },
+      "accepted": true,
+      "output": {
+        "legacy": true,
+        "version": "0.0.0+00010101.1"
+      }
+    },
+    {
+      "operation": "parse-tag",
+      "name": "v1.2.3",
+      "input": {
+        "value": "v1.2.3"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-tag",
+      "name": "1.2.3+20261107.1",
+      "input": {
+        "value": "1.2.3+20261107.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-tag",
+      "name": "build/1.2.3-snapshot+20261107.1",
+      "input": {
+        "value": "build/1.2.3-snapshot+20261107.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-tag",
+      "name": "v1.2.3-snapshot+20261107.1",
+      "input": {
+        "value": "v1.2.3-snapshot+20261107.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-tag",
+      "name": "build/invalid",
+      "input": {
+        "value": "build/invalid"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-tag",
+      "name": "v1.2.3+20260230.1",
+      "input": {
+        "value": "v1.2.3+20260230.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "parse-tag",
+      "name": "vv1.2.3+20261107.1",
+      "input": {
+        "value": "vv1.2.3+20261107.1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T02:59:59Z:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T02:59:59Z"
+      },
+      "accepted": true,
+      "output": "1.2.3+20261106.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T02:59:59Z:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T02:59:59Z"
+      },
+      "accepted": true,
+      "output": "2.0.0+20261106.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T02:59:59Z:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T02:59:59Z"
+      },
+      "accepted": true,
+      "output": "1.3.0+20261106.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T02:59:59Z:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T02:59:59Z"
+      },
+      "accepted": true,
+      "output": "1.2.4+20261106.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T03:00:00Z:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.2.3+20261107.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T03:00:00Z:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "2.0.0+20261107.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T03:00:00Z:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.3.0+20261107.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T03:00:00Z:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.2.4+20261107.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T00:01:00+09:00:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T00:01:00+09:00"
+      },
+      "accepted": true,
+      "output": "1.2.3+20261106.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T00:01:00+09:00:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T00:01:00+09:00"
+      },
+      "accepted": true,
+      "output": "2.0.0+20261106.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T00:01:00+09:00:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T00:01:00+09:00"
+      },
+      "accepted": true,
+      "output": "1.3.0+20261106.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T00:01:00+09:00:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T00:01:00+09:00"
+      },
+      "accepted": true,
+      "output": "1.2.4+20261106.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T23:59:59-08:00:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T23:59:59-08:00"
+      },
+      "accepted": true,
+      "output": "1.2.3+20261108.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T23:59:59-08:00:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T23:59:59-08:00"
+      },
+      "accepted": true,
+      "output": "2.0.0+20261108.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T23:59:59-08:00:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T23:59:59-08:00"
+      },
+      "accepted": true,
+      "output": "1.3.0+20261108.42"
+    },
+    {
+      "operation": "next",
+      "name": "2026-11-07T23:59:59-08:00:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2026-11-07T23:59:59-08:00"
+      },
+      "accepted": true,
+      "output": "1.2.4+20261108.42"
+    },
+    {
+      "operation": "next",
+      "name": "2018-11-04T02:59:59Z:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2018-11-04T02:59:59Z"
+      },
+      "accepted": true,
+      "output": "1.2.3+20181103.42"
+    },
+    {
+      "operation": "next",
+      "name": "2018-11-04T02:59:59Z:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2018-11-04T02:59:59Z"
+      },
+      "accepted": true,
+      "output": "2.0.0+20181103.42"
+    },
+    {
+      "operation": "next",
+      "name": "2018-11-04T02:59:59Z:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2018-11-04T02:59:59Z"
+      },
+      "accepted": true,
+      "output": "1.3.0+20181103.42"
+    },
+    {
+      "operation": "next",
+      "name": "2018-11-04T02:59:59Z:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2018-11-04T02:59:59Z"
+      },
+      "accepted": true,
+      "output": "1.2.4+20181103.42"
+    },
+    {
+      "operation": "next",
+      "name": "2018-11-04T03:00:00Z:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2018-11-04T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.2.3+20181104.42"
+    },
+    {
+      "operation": "next",
+      "name": "2018-11-04T03:00:00Z:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2018-11-04T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "2.0.0+20181104.42"
+    },
+    {
+      "operation": "next",
+      "name": "2018-11-04T03:00:00Z:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2018-11-04T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.3.0+20181104.42"
+    },
+    {
+      "operation": "next",
+      "name": "2018-11-04T03:00:00Z:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2018-11-04T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.2.4+20181104.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T01:59:59Z:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T01:59:59Z"
+      },
+      "accepted": true,
+      "output": "1.2.3+20190216.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T01:59:59Z:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T01:59:59Z"
+      },
+      "accepted": true,
+      "output": "2.0.0+20190216.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T01:59:59Z:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T01:59:59Z"
+      },
+      "accepted": true,
+      "output": "1.3.0+20190216.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T01:59:59Z:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T01:59:59Z"
+      },
+      "accepted": true,
+      "output": "1.2.4+20190216.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T02:00:00Z:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T02:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.2.3+20190216.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T02:00:00Z:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T02:00:00Z"
+      },
+      "accepted": true,
+      "output": "2.0.0+20190216.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T02:00:00Z:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T02:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.3.0+20190216.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T02:00:00Z:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T02:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.2.4+20190216.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T03:00:00Z:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.2.3+20190217.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T03:00:00Z:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "2.0.0+20190217.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T03:00:00Z:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.3.0+20190217.42"
+    },
+    {
+      "operation": "next",
+      "name": "2019-02-17T03:00:00Z:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "2019-02-17T03:00:00Z"
+      },
+      "accepted": true,
+      "output": "1.2.4+20190217.42"
+    },
+    {
+      "operation": "next",
+      "name": "1880-01-01T03:03:00Z:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "1880-01-01T03:03:00Z"
+      },
+      "accepted": true,
+      "output": "1.2.3+18791231.42"
+    },
+    {
+      "operation": "next",
+      "name": "1880-01-01T03:03:00Z:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "1880-01-01T03:03:00Z"
+      },
+      "accepted": true,
+      "output": "2.0.0+18791231.42"
+    },
+    {
+      "operation": "next",
+      "name": "1880-01-01T03:03:00Z:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "1880-01-01T03:03:00Z"
+      },
+      "accepted": true,
+      "output": "1.3.0+18791231.42"
+    },
+    {
+      "operation": "next",
+      "name": "1880-01-01T03:03:00Z:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "1880-01-01T03:03:00Z"
+      },
+      "accepted": true,
+      "output": "1.2.4+18791231.42"
+    },
+    {
+      "operation": "next",
+      "name": "0001-01-01T00:00:00Z:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "0001-01-01T00:00:00Z"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "0001-01-01T00:00:00Z:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "0001-01-01T00:00:00Z"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "0001-01-01T00:00:00Z:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "0001-01-01T00:00:00Z"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "0001-01-01T00:00:00Z:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "0001-01-01T00:00:00Z"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "0001-01-01T01:00:00Z:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "0001-01-01T01:00:00Z"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "0001-01-01T01:00:00Z:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "0001-01-01T01:00:00Z"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "0001-01-01T01:00:00Z:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "0001-01-01T01:00:00Z"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "0001-01-01T01:00:00Z:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "0001-01-01T01:00:00Z"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "9999-12-31T23:59:59-05:00:inherit",
+      "input": {
+        "bump": "inherit",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "9999-12-31T23:59:59-05:00"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "9999-12-31T23:59:59-05:00:major",
+      "input": {
+        "bump": "major",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "9999-12-31T23:59:59-05:00"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "9999-12-31T23:59:59-05:00:minor",
+      "input": {
+        "bump": "minor",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "9999-12-31T23:59:59-05:00"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "9999-12-31T23:59:59-05:00:patch",
+      "input": {
+        "bump": "patch",
+        "core": "1.2.3",
+        "pr": 42,
+        "time": "9999-12-31T23:59:59-05:00"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "PR:0",
+      "input": {
+        "bump": "inherit",
+        "core": "0.0.0",
+        "pr": 0,
+        "time": "2026-11-07T12:00:00Z"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "next",
+      "name": "PR:1",
+      "input": {
+        "bump": "inherit",
+        "core": "0.0.0",
+        "pr": 1,
+        "time": "2026-11-07T12:00:00Z"
+      },
+      "accepted": true,
+      "output": "0.0.0+20261107.1"
+    },
+    {
+      "operation": "next",
+      "name": "PR:18446744073709551615",
+      "input": {
+        "bump": "inherit",
+        "core": "0.0.0",
+        "pr": 18446744073709551615,
+        "time": "2026-11-07T12:00:00Z"
+      },
+      "accepted": true,
+      "output": "0.0.0+20261107.18446744073709551615"
+    },
+    {
+      "operation": "build-number",
+      "name": "",
+      "input": {
+        "value": ""
+      },
+      "accepted": true,
+      "output": 0
+    },
+    {
+      "operation": "build-number",
+      "name": "0",
+      "input": {
+        "value": "0"
+      },
+      "accepted": true,
+      "output": 0
+    },
+    {
+      "operation": "build-number",
+      "name": "1",
+      "input": {
+        "value": "1"
+      },
+      "accepted": true,
+      "output": 1
+    },
+    {
+      "operation": "build-number",
+      "name": "18446744073709551615",
+      "input": {
+        "value": "18446744073709551615"
+      },
+      "accepted": true,
+      "output": 18446744073709551615
+    },
+    {
+      "operation": "build-number",
+      "name": "18446744073709551616",
+      "input": {
+        "value": "18446744073709551616"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "build-number",
+      "name": "00",
+      "input": {
+        "value": "00"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "build-number",
+      "name": "01",
+      "input": {
+        "value": "01"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "build-number",
+      "name": "+1",
+      "input": {
+        "value": "+1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "build-number",
+      "name": "-1",
+      "input": {
+        "value": "-1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "build-number",
+      "name": " 1",
+      "input": {
+        "value": " 1"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "build-number",
+      "name": "1 ",
+      "input": {
+        "value": "1 "
+      },
+      "accepted": false
+    },
+    {
+      "operation": "build-number",
+      "name": "1.0",
+      "input": {
+        "value": "1.0"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "build-number",
+      "name": "1e2",
+      "input": {
+        "value": "1e2"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "build-number",
+      "name": "１",
+      "input": {
+        "value": "１"
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "unknown-no-fabricated-fields",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "0.0.0+unknown",
+        "commit": "",
+        "build_time": ""
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "complete-injection-skips-invalid-embedded",
+      "input": {
+        "embedded": {
+          "version": "invalid",
+          "commit": "private-input",
+          "build_time": "invalid"
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "source-only-no-fabricated-counter",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "partial-matching-source",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "partial-commit-conflict",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "build_time": ""
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "explicit-unknown-preserved",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "0.0.0+unknown",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "0.0.0+unknown",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "partial-version-override",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "2.0.0-snapshot+20261107.43",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "2.0.0-snapshot+20261107.43",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "partial-time-override",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": "2026-11-08T00:00:00Z"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-08T00:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "complete-counter-injection",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 17,
+          "build_counter_id": "0123456789abcdef0123456789abcdef"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z",
+        "overall_build_number": 17,
+        "build_counter_id": "0123456789abcdef0123456789abcdef"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded-counter-preserved",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 17,
+          "build_counter_id": "0123456789abcdef0123456789abcdef"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z",
+        "overall_build_number": 17,
+        "build_counter_id": "0123456789abcdef0123456789abcdef"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded-counter-matching-commit",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 17,
+          "build_counter_id": "0123456789abcdef0123456789abcdef"
+        },
+        "injected": {
+          "version": "",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z",
+        "overall_build_number": 17,
+        "build_counter_id": "0123456789abcdef0123456789abcdef"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded-counter-version-rebinding-rejected",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 17,
+          "build_counter_id": "0123456789abcdef0123456789abcdef"
+        },
+        "injected": {
+          "version": "0.0.0+unknown",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded-counter-time-rebinding-rejected",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 17,
+          "build_counter_id": "0123456789abcdef0123456789abcdef"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": "2026-11-08T00:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "complete-injection-bypasses-counter-conflict",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 17,
+          "build_counter_id": "0123456789abcdef0123456789abcdef"
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:(devel)",
+      "input": {
+        "embedded": {
+          "version": "(devel)",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "0.0.0+unknown",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:(devel)",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "(devel)",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:v1.2.3",
+      "input": {
+        "embedded": {
+          "version": "v1.2.3",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "0.0.0+unknown",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:v1.2.3",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "v1.2.3",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:v1.2.3-rc.1",
+      "input": {
+        "embedded": {
+          "version": "v1.2.3-rc.1",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "0.0.0+unknown",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:v1.2.3-rc.1",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "v1.2.3-rc.1",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:v1.2.3+incompatible",
+      "input": {
+        "embedded": {
+          "version": "v1.2.3+incompatible",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "0.0.0+unknown",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:v1.2.3+incompatible",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "v1.2.3+incompatible",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:v1.2.3-01",
+      "input": {
+        "embedded": {
+          "version": "v1.2.3-01",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "0.0.0+unknown",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:v1.2.3-01",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "v1.2.3-01",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:v1.2.3-00.foo",
+      "input": {
+        "embedded": {
+          "version": "v1.2.3-00.foo",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "0.0.0+unknown",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:v1.2.3-00.foo",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "v1.2.3-00.foo",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:v18446744073709551616.0.0",
+      "input": {
+        "embedded": {
+          "version": "v18446744073709551616.0.0",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "0.0.0+unknown",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:v18446744073709551616.0.0",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "v18446744073709551616.0.0",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:v1.2.3-",
+      "input": {
+        "embedded": {
+          "version": "v1.2.3-",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:v1.2.3-",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "v1.2.3-",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:v01.2.3",
+      "input": {
+        "embedded": {
+          "version": "v01.2.3",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:v01.2.3",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "v01.2.3",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:1.2.3",
+      "input": {
+        "embedded": {
+          "version": "1.2.3",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:1.2.3",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:v1.2.3+20261107.42",
+      "input": {
+        "embedded": {
+          "version": "v1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:v1.2.3+20261107.42",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "v1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:v1.2.3-snapshot+20261107.42",
+      "input": {
+        "embedded": {
+          "version": "v1.2.3-snapshot+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3-snapshot+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:v1.2.3-snapshot+20261107.42",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "v1.2.3-snapshot+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:build/1.2.3+20261107.42",
+      "input": {
+        "embedded": {
+          "version": "build/1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:build/1.2.3+20261107.42",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "build/1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "embedded:invalid",
+      "input": {
+        "embedded": {
+          "version": "invalid",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "injected:invalid",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "invalid",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "commit:",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "commit:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "commit:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "commit:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "commit:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "commit:gggggggggggggggggggggggggggggggggggggggg",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "gggggggggggggggggggggggggggggggggggggggg",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "commit:HEAD",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "HEAD",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "commit:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "time:",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": ""
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": ""
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-11-07T12:00:00.123456789123Z",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00.123456789123Z"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00.123456789123Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-11-07T12:00:00-03:00",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00-03:00"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00-03:00"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-11-07T12:00:00+23:59",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00+23:59"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00+23:59"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-11-07T12:00:00+24:00",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00+24:00"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-11-07T12:00:60Z",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:60Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-11-07T24:00:00Z",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T24:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-02-30T12:00:00Z",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-02-30T12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-11-07 12:00:00Z",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07 12:00:00Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-11-07t12:00:00z",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07t12:00:00z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-11-07T12:00:00.Z",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00.Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "time:2026-11-07T12:00:00,1Z",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00,1Z"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "time:0000-01-01T00:00:00Z",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "0000-01-01T00:00:00Z"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "0000-01-01T00:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "time:private-input",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "private-input"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:0:",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:0:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "build_counter_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:0:invalid",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "build_counter_id": "invalid"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:1:",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 1
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 1,
+          "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z",
+        "overall_build_number": 1,
+        "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 1,
+          "build_counter_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 1,
+          "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 1,
+          "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:1:invalid",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 1,
+          "build_counter_id": "invalid"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:18446744073709551615:",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 18446744073709551615
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:18446744073709551615:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 18446744073709551615,
+          "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "accepted": true,
+      "output": {
+        "version": "1.2.3+20261107.42",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "build_time": "2026-11-07T12:00:00Z",
+        "overall_build_number": 18446744073709551615,
+        "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:18446744073709551615:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 18446744073709551615,
+          "build_counter_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:18446744073709551615:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 18446744073709551615,
+          "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:18446744073709551615:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 18446744073709551615,
+          "build_counter_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "provenance:18446744073709551615:invalid",
+      "input": {
+        "embedded": {
+          "version": "",
+          "commit": "",
+          "build_time": ""
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 18446744073709551615,
+          "build_counter_id": "invalid"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "incomplete-counter-no-commit",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "",
+          "build_time": "2026-11-07T12:00:00Z",
+          "overall_build_number": 1,
+          "build_counter_id": "0123456789abcdef0123456789abcdef"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "operation": "resolve",
+      "name": "incomplete-counter-no-time",
+      "input": {
+        "embedded": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "2026-11-07T12:00:00Z"
+        },
+        "injected": {
+          "version": "1.2.3+20261107.42",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "build_time": "",
+          "overall_build_number": 1,
+          "build_counter_id": "0123456789abcdef0123456789abcdef"
+        }
+      },
+      "accepted": false
+    }
+  ]
+}
