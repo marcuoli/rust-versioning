@@ -398,7 +398,44 @@ fn checkout_rebind_preserves_history_and_retries_exactly() {
         fs::read(f.repo.join("VERSION")).unwrap()
     );
     // Simulate a stop after the destination claim but before number publication.
-    fs::write(&header, &original).unwrap();
+
+    use sha2::{Digest, Sha256};
+    let receipt = fs::read_dir(&f.store)
+        .unwrap()
+        .flatten()
+        .find(|e| e.file_name().to_string_lossy().starts_with("rebind-"))
+        .unwrap();
+    let hash = Sha256::digest(fs::read(receipt.path()).unwrap());
+    let hash: String = hash.iter().map(|b| format!("{b:02x}")).collect();
+    let pending = String::from_utf8(original.clone()).unwrap().replace(
+        "\"located_number\"",
+        &format!("\"version_pending\":true,\"rebind_digest\":\"{hash}\",\"located_number\""),
+    );
+    fs::write(&header, &pending).unwrap();
+    git(f.dir.path(), &["clone", "main", "other"]);
+    let other = f.dir.path().join("other");
+    let c = rust_versioning::Control::new(std::time::Duration::from_secs(60));
+    let store = rust_versioning::buildcounter::Store::open(&f.store, "fixture-app").unwrap();
+    assert!(
+        store
+            .rebind_checkout(&c, &f.repo, &other, "main", (id, 1, &f.head))
+            .is_err()
+    );
+    assert!(!other.join("VERSION").exists());
+    assert!(store.relocate_version(&c, &f.repo.join("VERSION")).is_err());
+    assert!(
+        store
+            .reserve(
+                &c,
+                rust_versioning::buildcounter::Request {
+                    id: "blocked".into(),
+                    version: "0.0.0+unknown".into(),
+                    commit: f.head.clone()
+                }
+            )
+            .is_err()
+    );
+    assert_eq!(fs::read(&header).unwrap(), pending.as_bytes());
     fs::remove_file(&target).unwrap();
     assert!(run(id, "1").status.success());
     assert!(run(id, "1").status.success());
@@ -448,7 +485,29 @@ fn rebind_continues_existing_reservations() {
         || store.rebind_checkout(&c, &f.repo, &dest, "main", (&before.counter_id, 2, &f.head));
     assert_eq!(rebind().unwrap().last_number, 2);
     assert!(store.check_location(&c, &f.repo.join("VERSION")).is_err());
-    allocate("second");
+    assert!(
+        store
+            .reserve(
+                &c,
+                Request {
+                    id: "stale".into(),
+                    version: "0.0.0+unknown".into(),
+                    commit: f.head.clone()
+                }
+            )
+            .is_err()
+    );
+    let fresh = Store::open(&f.store, "fixture-app").unwrap();
+    fresh
+        .reserve(
+            &c,
+            Request {
+                id: "second".into(),
+                version: "0.0.0+unknown".into(),
+                commit: f.head.clone(),
+            },
+        )
+        .unwrap();
     assert_eq!(
         store
             .check_location(&c, &dest.join("VERSION"))
