@@ -23,6 +23,7 @@ pub struct Store {
     path: PathBuf,
     application: String,
     id: String,
+    opened_version: String,
 }
 #[derive(Clone, Debug)]
 pub struct Request {
@@ -93,6 +94,8 @@ struct Header {
     journal_path: String,
     #[serde(skip_serializing_if = "is_false", default)]
     version_pending: bool,
+    #[serde(skip_serializing_if = "String::is_empty", default)]
+    rebind_digest: String,
     #[serde(skip_serializing_if = "is_zero", default)]
     located_number: u64,
     #[serde(skip_serializing_if = "is_false", default)]
@@ -374,6 +377,10 @@ fn read_header(root: &Path) -> Result<Header> {
             "legacy schema cannot contain VERSION location state"
         );
     }
+    ensure!(
+        h.rebind_digest.is_empty() || (h.schema == 3 && h.version_pending),
+        "invalid rebind intent"
+    );
     let dir = fs::symlink_metadata(root.join("reservations"))?;
     ensure!(
         dir.is_dir() && !dir.file_type().is_symlink(),
@@ -435,6 +442,7 @@ impl Store {
             version_file: String::new(),
             journal_path: String::new(),
             version_pending: false,
+            rebind_digest: String::new(),
             located_number: 0,
             had_version: false,
         };
@@ -452,6 +460,7 @@ impl Store {
             path,
             application: application.into(),
             id: h.counter_id.clone(),
+            opened_version: String::new(),
         };
         if let Some(file) = file {
             h.schema = 3;
@@ -482,6 +491,7 @@ impl Store {
             path,
             application: application.into(),
             id: h.counter_id,
+            opened_version: h.version_file,
         })
     }
     fn check(&self) -> Result<Header> {
@@ -542,7 +552,13 @@ impl Store {
         ensure!(!info.commit.is_empty(), "a full source commit is required");
         let mut candidate = None;
         let result = self.locked(control, || {
-            self.check()?;
+            let header = self.check()?;
+            // Check after acquiring the writer lock, even on request replay.
+            ensure!(
+                self.opened_version == header.version_file
+                    || (self.opened_version.is_empty() && absent(&self.transfer_receipt(&header))?),
+                "counter checkout changed since open; reopen and verify main"
+            );
             let records = self.ledger(control, true)?;
             if let Some(record) = records.iter().find(|r| r.request_id == req.id) {
                 ensure!(
@@ -819,7 +835,8 @@ impl Store {
         let file = canonical_version(file)?;
         separate_location(&self.path, &file)?;
         self.locked(control, || {
-            let mut h = read_header(&self.path)?;
+            let mut h = self.check()?;
+            ensure!(h.rebind_digest.is_empty(), "checkout transfer pending");
             ensure!(
                 h.schema != 3 || h.version_file == path_string(&file)?,
                 "authority is bound to another main VERSION; alternate copies are forbidden"
@@ -918,3 +935,4 @@ fn owner_path(file: &Path) -> PathBuf {
     path.push(".authority.json");
     PathBuf::from(path)
 }
+mod rebind;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Add explicit schema 3 checkout rebinding without allocating a build (#3).
+- Require serde_json 1.0.157 for upstream deserialization fixes.
+
 ## 0.1.0
 
 - Native full application identities, metadata validation/resolution and consumer

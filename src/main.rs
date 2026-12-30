@@ -75,6 +75,17 @@ enum Command {
     CounterMigrate(SeedCounterArgs),
     /// Relocate VERSION without allocating or reseeding.
     CounterRelocate(CounterArgs),
+    /// Transfer an existing binding from --repo to --main-repo without allocating.
+    CounterRebind {
+        #[command(flatten)]
+        args: CounterArgs,
+        #[arg(long)]
+        expected_id: String,
+        #[arg(long)]
+        expected_number: u64,
+        #[arg(long)]
+        expected_head: String,
+    },
     /// Reserve one logical build attempt and emit validated metadata.
     Build(BuildArgs),
 }
@@ -382,6 +393,29 @@ fn run(cli: Cli, control: &Control) -> Result<Output> {
             encoded(
                 Store::open(&args.store, &args.app)?
                     .check_location(control, &root.join("VERSION"))?,
+                machine,
+            )
+        }
+        Command::CounterRebind {
+            args,
+            expected_id,
+            expected_number,
+            expected_head,
+        } => {
+            let new = args
+                .main_repo
+                .as_ref()
+                .ok_or(Usage("--main-repo is required for rebind"))?;
+            source(&args, control)?;
+            external_store(new, &args.store)?;
+            encoded(
+                Store::open(&args.store, &args.app)?.rebind_checkout(
+                    control,
+                    &args.repo,
+                    new,
+                    &args.main_branch,
+                    (&expected_id, expected_number, &expected_head),
+                )?,
                 machine,
             )
         }
