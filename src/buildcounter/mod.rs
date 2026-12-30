@@ -918,3 +918,4 @@ fn owner_path(file: &Path) -> PathBuf {
     path.push(".authority.json");
     PathBuf::from(path)
 }
+mod rebind;

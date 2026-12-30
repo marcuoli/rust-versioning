@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add explicit schema 3 checkout rebinding without allocating a build (#3).
+
 ## 0.1.0
 
 - Native full application identities, metadata validation/resolution and consumer

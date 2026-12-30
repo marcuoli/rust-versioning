@@ -142,3 +142,21 @@ Source-only library use, ordinary tests, validation package creation and automat
 hosting archives do not allocate an unused project counter. No compiled release
 binary or manually produced release archive is published by the initial
 source-only release workflow.
+
+### Moving a primary checkout
+
+Stop every allocator and keep both main checkouts available at the same
+verified full commit. Verify local changes and backups separately. Leave
+VERSION and VERSION.authority.json out of the destination copy. Keep the
+original journal in place. With build-tools enabled, run the following
+using absolute paths and the independently verified counter status.
+
+    rust-versioning counter-rebind --repo OLD --main-repo NEW --store JOURNAL --app APP --expected-id ID --expected-number LAST --expected-head SHA
+
+The journal records the intended transfer before creating destination files.
+Only atomic replacement of counter.json transfers authority. Original files
+remain as evidence. On interruption preserve all files and retry the exact
+request before resuming allocations. A stale lock, incomplete record, changed
+number or conflicting file requires investigation. Never clear state to retry.
+Verify the new status, number and checkout binding before retiring the old
+checkout. The command does not migrate the journal or repair Git worktrees.

@@ -349,3 +349,113 @@ fn missing_migration_seed_is_a_usage_error_without_state() {
     assert!(!fixture.store.exists());
     assert!(!fixture.repo.join("VERSION").exists());
 }
+
+#[test]
+fn checkout_rebind_preserves_history_and_retries_exactly() {
+    let f = Fixture::new();
+    f.initialize();
+    let dest = f.dir.path().join("copy");
+    git(f.dir.path(), &["clone", "main", "copy"]);
+    let header = f.store.join("counter.json");
+    let original = fs::read(&header).unwrap();
+    let metadata: Value = serde_json::from_slice(&original).unwrap();
+    let id = metadata["counter_id"].as_str().unwrap();
+    let run = |id: &str, n: &str| {
+        f.command("counter-rebind")
+            .arg("--main-repo")
+            .arg(&dest)
+            .args([
+                "--expected-id",
+                id,
+                "--expected-number",
+                n,
+                "--expected-head",
+                &f.head,
+            ])
+            .output()
+            .unwrap()
+    };
+    assert!(!run("wrong", "1").status.success());
+    assert!(!run(id, "2").status.success());
+    let target = dest.join("VERSION");
+    fs::write(&target, "1\n").unwrap();
+    assert!(!run(id, "1").status.success());
+    fs::remove_file(&target).unwrap();
+    git(&dest, &["commit", "--allow-empty", "-m", "other"]);
+    assert!(!run(id, "1").status.success());
+    git(&dest, &["reset", "--soft", &f.head]);
+    assert_eq!(fs::read(&header).unwrap(), original);
+    let first = run(id, "1");
+    assert!(
+        first.status.success(),
+        "{}",
+        String::from_utf8_lossy(&first.stderr)
+    );
+    let completed = fs::read(&header).unwrap();
+    assert_ne!(completed, original);
+    assert_eq!(
+        fs::read(&target).unwrap(),
+        fs::read(f.repo.join("VERSION")).unwrap()
+    );
+    // Simulate a stop after the destination claim but before number publication.
+    fs::write(&header, &original).unwrap();
+    fs::remove_file(&target).unwrap();
+    assert!(run(id, "1").status.success());
+    assert!(run(id, "1").status.success());
+    assert_eq!(fs::read(&header).unwrap(), completed);
+    assert!(
+        !f.command("counter-relocate")
+            .arg("--main-repo")
+            .arg(&f.repo)
+            .output()
+            .unwrap()
+            .status
+            .success()
+    );
+    assert_eq!(
+        fs::read_dir(f.store.join("reservations")).unwrap().count(),
+        0
+    );
+}
+
+#[test]
+fn rebind_continues_existing_reservations() {
+    use rust_versioning::{
+        Control,
+        buildcounter::{Request, Store},
+    };
+    let f = Fixture::new();
+    f.initialize();
+    let dest = f.dir.path().join("copy");
+    git(f.dir.path(), &["clone", "main", "copy"]);
+    let c = Control::new(std::time::Duration::from_secs(60));
+    let store = Store::open(&f.store, "fixture-app").unwrap();
+    let allocate = |id: &str| {
+        store
+            .reserve(
+                &c,
+                Request {
+                    id: id.into(),
+                    version: "0.0.0+unknown".into(),
+                    commit: f.head.clone(),
+                },
+            )
+            .unwrap()
+    };
+    allocate("first");
+    let before = store.status(&c).unwrap();
+    let rebind =
+        || store.rebind_checkout(&c, &f.repo, &dest, "main", (&before.counter_id, 2, &f.head));
+    assert_eq!(rebind().unwrap().last_number, 2);
+    assert!(store.check_location(&c, &f.repo.join("VERSION")).is_err());
+    allocate("second");
+    assert_eq!(
+        store
+            .check_location(&c, &dest.join("VERSION"))
+            .unwrap()
+            .last_number,
+        3
+    );
+    assert_eq!(fs::read(f.repo.join("VERSION")).unwrap(), b"2\n");
+    assert!(rebind().is_err());
+}
